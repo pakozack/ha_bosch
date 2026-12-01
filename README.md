@@ -26,7 +26,7 @@ spento). Il tipo di richiesta (`flameIndication`: `off` / `ch` / `dhw`) dice
 ## Installazione (NUC Polo)
 
 Manuale, senza HACS: dal repo Polo, `script/ha/install_bosch.sh` scarica il
-ramo `main` di questo fork sul NUC, sostituisce
+ramo `master` di questo fork sul NUC, sostituisce
 `/srv/homeassistant/config/custom_components/bosch` e riavvia Home Assistant.
 Poi **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Bosch →
 EasyControl → Cloud login** (il codice di ritorno `com.bosch.tt.dashtt.pointt://…`
@@ -37,7 +37,7 @@ va incollato nell'ultimo passo).
 ```bash
 git fetch casey            # remote casey = CaseyRo/ha_bosch
 git merge casey/master     # risolvere i conflitti tenendo le modifiche sopra
-git push origin main
+git push origin master
 ```
 
 ---
