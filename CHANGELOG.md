@@ -2,6 +2,18 @@
 
 All notable changes to this Bosch Home Assistant custom component will be documented in this file.
 
+## [polo] — fork pakozack/ha_bosch (2026-12-01)
+
+Base: CaseyRo 1.8.0-beta.2.
+
+- Heat pump detection from `/energy/historyHourly` (electric `eCh` fields, no `gCh`).
+- Daily heat pump sensors: electricity heating / hot water / cooling / total,
+  heat produced per mode, backup heater energy, COP today.
+- Boiler-only sensors hidden on heat pumps (gas, return temperature, starts,
+  pressure, boiler status, supply setpoint, boiler power, eco); no gas backfill.
+- Water heater shows the heat pump tank setpoint even when flagged unavailable.
+- XMPP gateway created on HA's event loop (Python 3.14 fix).
+
 ## [Unreleased]
 
 ## [1.8.0-beta.2] — 2026-11-05

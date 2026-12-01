@@ -1,16 +1,31 @@
 {
   "domain": "bosch",
   "name": "Bosch EasyControl CT200",
-  "after_dependencies": ["http", "recorder"],
-  "codeowners": ["@CaseyRo"],
+  "after_dependencies": [
+    "http",
+    "recorder"
+  ],
+  "codeowners": [
+    "@CaseyRo"
+  ],
   "config_flow": true,
-  "dependencies": ["network", "persistent_notification"],
-  "documentation": "https://github.com/CaseyRo/ha_bosch",
+  "dependencies": [
+    "network",
+    "persistent_notification"
+  ],
+  "documentation": "https://github.com/pakozack/ha_bosch",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/CaseyRo/ha_bosch/issues",
-  "loggers": ["custom_components.bosch", "bosch_thermostat_client"],
-  "requirements": ["bosch-thermostat-client==0.28.2"],
+  "issue_tracker": "https://github.com/pakozack/ha_bosch/issues",
+  "loggers": [
+    "custom_components.bosch",
+    "bosch_thermostat_client"
+  ],
+  "requirements": [
+    "bosch-thermostat-client==0.28.2"
+  ],
   "version": "1.8.0-beta.2",
-  "zeroconf": ["_buderus._tcp.local."]
+  "zeroconf": [
+    "_buderus._tcp.local."
+  ]
 }

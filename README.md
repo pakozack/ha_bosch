@@ -1,4 +1,48 @@
-# Bosch Thermostat — Home Assistant Custom Component (Fork)
+# Bosch EasyControl CT200 — fork Polo (pompa di calore, solo cloud)
+
+> **Questo è il fork [pakozack/ha_bosch](https://github.com/pakozack/ha_bosch)**
+> di [CaseyRo/ha_bosch](https://github.com/CaseyRo/ha_bosch), usato da Polo
+> sul NUC con un CT200 collegato a una pompa di calore **Bosch Compress 3000
+> AWMS** (controller HPC 410), **solo via cloud POINTTAPI** (API dell'app
+> EasyControl, login SingleKey ID). Il resto di questo README è quello di
+> CaseyRo.
+
+## Cosa cambia rispetto a CaseyRo
+
+| Area | Modifica |
+|---|---|
+| Pompa di calore | Riconosciuta dallo storico orario `/energy/historyHourly` (campi elettrici `eCh`, nessun `gCh`). |
+| Energia | Sensori giornalieri: elettricità riscaldamento / ACS / raffrescamento / totale (`eCh`/`eHw`/`eCo`), calore prodotto (`pChH`/`pHwH`/`pCo`), resistenza integrativa (`aCh`+`aHw`), **COP oggi** (calore / elettricità). Risoluzione Bosch: 1 kWh per ora. |
+| Sensori da caldaia | Nascosti sulla pompa di calore: gas, temperatura di ritorno, avvii, pressione, stato caldaia, setpoint mandata, potenza caldaia, eco. Niente backfill statistiche gas. |
+| Acqua calda | Il setpoint del bollitore arriva `available:false` (lo gestisce l'HPC 410) ma il valore è reale: viene mostrato se ≠ 0. |
+| XMPP | Gateway creato nel loop di HA: costruito nell'executor, su Python 3.14 slixmpp non si connette mai. |
+
+Limiti noti del CT200 su questa pompa (non risolvibili lato integrazione):
+`actualSupplyTemperature` resta congelata (39,3°), ritorno / pressione / avvii
+non vengono forniti, la modulazione vale solo 0 o 100 (va letta come acceso /
+spento). Il tipo di richiesta (`flameIndication`: `off` / `ch` / `dhw`) dice
+*perché* la pompa lavora.
+
+## Installazione (NUC Polo)
+
+Manuale, senza HACS: dal repo Polo, `script/ha/install_bosch.sh` scarica il
+ramo `main` di questo fork sul NUC, sostituisce
+`/srv/homeassistant/config/custom_components/bosch` e riavvia Home Assistant.
+Poi **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Bosch →
+EasyControl → Cloud login** (il codice di ritorno `com.bosch.tt.dashtt.pointt://…`
+va incollato nell'ultimo passo).
+
+## Aggiornare da CaseyRo
+
+```bash
+git fetch casey            # remote casey = CaseyRo/ha_bosch
+git merge casey/master     # risolvere i conflitti tenendo le modifiche sopra
+git push origin main
+```
+
+---
+
+## Upstream: Bosch Thermostat — Home Assistant Custom Component (Fork)
 
 [![Version](https://img.shields.io/github/manifest-json/v/CaseyRo/ha_bosch/master?filename=custom_components%2Fbosch%2Fmanifest.json&color=slateblue&label=Version&style=for-the-badge)](https://github.com/CaseyRo/ha_bosch/releases)
 [![Latest release](https://img.shields.io/github/v/release/CaseyRo/ha_bosch?label=Latest%20release&style=for-the-badge)](https://github.com/CaseyRo/ha_bosch/releases)
