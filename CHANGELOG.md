@@ -16,6 +16,8 @@ Base: CaseyRo 1.8.0-beta.2.
 - HA 2026.12 deprecations: climate/water heater entities provide `native_*`
   temperature members (old names break in 2027.11, kept for older releases);
   `DeviceInfo` read through `as_dict()` instead of `get()`/`items()` (2027.12).
+- Heating circuit season select (`/heatingCircuits/hc1/seasonOptMode`: always heating /
+  always cooling / automatic), fetched by the coordinator; en/it translations.
 
 ## [Unreleased]
 

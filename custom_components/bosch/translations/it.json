@@ -466,6 +466,14 @@
           "sa": "Sabato",
           "su": "Domenica"
         }
+      },
+      "season_opt_mode": {
+        "name": "Stagione (caldo/freddo)",
+        "state": {
+          "always_heating": "Sempre riscaldamento",
+          "always_cooling": "Sempre raffrescamento",
+          "automatic": "Automatica"
+        }
       }
     },
     "update": {

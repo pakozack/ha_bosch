@@ -312,6 +312,7 @@ _HEATING_INSTALLATION_RESOURCES = {
     "nightThreshold",
     "powerSetpoint",
     "roomInfluence",
+    "seasonOptMode",
     "supplyTemperatureSetpoint",
     "suWiSwitchMode",
     "suWiThreshold",
@@ -3576,6 +3577,13 @@ POINTTAPI_SELECT_DESCRIPTIONS: tuple[BoschPoinTTAPISelectEntityDescription, ...]
         translation_key="night_switch_mode",
         options=("off", "automatic", "reduced"),
         entity_category=EntityCategory.CONFIG,
+    ),
+    # Heating/cooling season of the circuit (verified live: always_heating,
+    # always_cooling, automatic; /heatingCircuits/hc1/operatingSeason = in use).
+    BoschPoinTTAPISelectEntityDescription(
+        key="/heatingCircuits/hc1/seasonOptMode",
+        translation_key="season_opt_mode",
+        options=("always_heating", "always_cooling", "automatic"),
     ),
     # ── v1.0.0: DHW thermal disinfect weekday (API values, verified live) ────
     BoschPoinTTAPISelectEntityDescription(

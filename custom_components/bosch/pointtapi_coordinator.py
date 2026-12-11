@@ -116,6 +116,7 @@ DISCOVERY_ALLOWED_PATTERNS = {
         "/heatingCircuits/hc1/nightThreshold",
         "/heatingCircuits/hc1/powerSetpoint",
         "/heatingCircuits/hc1/roomInfluence",
+        "/heatingCircuits/hc1/seasonOptMode",
         "/heatingCircuits/hc1/suWiSwitchMode",
         "/heatingCircuits/hc1/suWiThreshold",
         "/heatingCircuits/hc1/supplyTemperatureSetpoint",

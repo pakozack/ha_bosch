@@ -466,6 +466,14 @@
           "sa": "Saturday",
           "su": "Sunday"
         }
+      },
+      "season_opt_mode": {
+        "name": "Season (heating/cooling)",
+        "state": {
+          "always_heating": "Always heating",
+          "always_cooling": "Always cooling",
+          "automatic": "Automatic"
+        }
       }
     },
     "update": {
