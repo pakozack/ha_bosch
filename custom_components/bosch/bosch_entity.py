@@ -93,6 +93,23 @@ class BoschClimateWaterEntity(BoschEntity):
         """Return the temperature we try to reach."""
         return self._target_temperature
 
+    # HA 2026.11 renamed these to native_* (old names break in 2027.11); the old
+    # ones stay for older releases, and HA uses the native ones when both exist.
+    @property
+    def native_temperature_unit(self):
+        """Return the unit of measurement (HA 2026.11+ name)."""
+        return self.temperature_unit
+
+    @property
+    def native_current_temperature(self) -> float | None:
+        """Return the current temperature (HA 2026.11+ name)."""
+        return self.current_temperature
+
+    @property
+    def native_target_temperature(self) -> float | None:
+        """Return the target temperature (HA 2026.11+ name)."""
+        return self.target_temperature
+
     @property
     def min_temp(self):
         """Return the minimum temperature."""

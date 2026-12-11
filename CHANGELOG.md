@@ -13,6 +13,9 @@ Base: CaseyRo 1.8.0-beta.2.
   pressure, boiler status, supply setpoint, boiler power, eco); no gas backfill.
 - Water heater shows the heat pump tank setpoint even when flagged unavailable.
 - XMPP gateway created on HA's event loop (Python 3.14 fix).
+- HA 2026.12 deprecations: climate/water heater entities provide `native_*`
+  temperature members (old names break in 2027.11, kept for older releases);
+  `DeviceInfo` read through `as_dict()` instead of `get()`/`items()` (2027.12).
 
 ## [Unreleased]
 

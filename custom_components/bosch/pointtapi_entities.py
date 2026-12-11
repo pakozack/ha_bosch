@@ -467,6 +467,19 @@ def _device_by_identifier(
 
 
 
+def _device_info_dict(info: DeviceInfo | None) -> dict[str, Any]:
+    """Return the set fields of a device info as a plain dict.
+
+    HA 2026.12 deprecated mapping access on ``DeviceInfo`` (``get``/``items``/
+    unpacking, breaks in 2027.12) in favour of ``as_dict()``; older releases
+    use a TypedDict, which is a plain dict.
+    """
+    if info is None:
+        return {}
+    as_dict = getattr(info, "as_dict", None)
+    return as_dict() if callable(as_dict) else dict(info)
+
+
 def _link_via_device_id(entity: Any, info: DeviceInfo | None) -> DeviceInfo | None:
     """Swap ``via_device`` for ``via_device_id`` on HA 2026.8 and later.
 
@@ -475,7 +488,8 @@ def _link_via_device_id(entity: Any, info: DeviceInfo | None) -> DeviceInfo | No
     it has set the entity's ``hass`` and ``platform``, and the gateway device is
     registered before the platforms load, so its registry id is known here.
     """
-    via = (info or {}).get("via_device")
+    fields = _device_info_dict(info)
+    via = fields.pop("via_device", None)
     hass = getattr(entity, "hass", None)
     platform = getattr(entity, "platform", None)
     if via is None or hass is None or platform is None or platform.config_entry is None:
@@ -483,7 +497,6 @@ def _link_via_device_id(entity: Any, info: DeviceInfo | None) -> DeviceInfo | No
     registry = dr.async_get(hass)
     if "via_device_id" not in inspect.signature(registry.async_get_or_create).parameters:
         return info
-    fields = {key: value for key, value in info.items() if key != "via_device"}
     parent = _device_by_identifier(registry, via, platform.config_entry.entry_id)
     if parent is not None:
         fields["via_device_id"] = parent.id
@@ -1716,7 +1729,9 @@ class BoschPoinTTAPIClimateEntity(_BoschPoinTTAPICoordinatorEntity, ClimateEntit
 
     _attr_has_entity_name = True
     _attr_name = None
+    # native_* since HA 2026.11 (old names break in 2027.11); both kept for older releases
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_hvac_modes = [HVACMode.AUTO, HVACMode.HEAT, HVACMode.OFF]
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
@@ -1810,6 +1825,16 @@ class BoschPoinTTAPIClimateEntity(_BoschPoinTTAPICoordinatorEntity, ClimateEntit
     @property
     def target_temperature(self) -> float | None:
         return self._target
+
+    @property
+    def native_current_temperature(self) -> float | None:
+        """Return the current temperature (HA 2026.11+ name)."""
+        return self.current_temperature
+
+    @property
+    def native_target_temperature(self) -> float | None:
+        """Return the target temperature (HA 2026.11+ name)."""
+        return self.target_temperature
 
     @property
     def hvac_mode(self) -> str:
@@ -1995,7 +2020,9 @@ class BoschPoinTTAPIWaterHeaterEntity(
 
     _attr_has_entity_name = True
     _attr_name = None
+    # native_* since HA 2026.11 (old names break in 2027.11); both kept for older releases
     _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = (
         WaterHeaterEntityFeature.TARGET_TEMPERATURE
         | WaterHeaterEntityFeature.OPERATION_MODE
@@ -2054,6 +2081,16 @@ class BoschPoinTTAPIWaterHeaterEntity(
     @property
     def target_temperature(self) -> float | None:
         return self._target_temp
+
+    @property
+    def native_current_temperature(self) -> float | None:
+        """Return the current temperature (HA 2026.11+ name)."""
+        return self.current_temperature
+
+    @property
+    def native_target_temperature(self) -> float | None:
+        """Return the target temperature (HA 2026.11+ name)."""
+        return self.target_temperature
 
     @property
     def current_operation(self) -> str | None:
